@@ -1,0 +1,12 @@
+id: P007
+title: Deterministic Evidence Infrastructure
+claim: >
+  The theory can be implemented as stable proof-linked software modules.
+status: draft
+dissertation_chapter: 7
+sdk_modules:
+  - crates/bil-wasm
+tests:
+  - tests/test_core.py
+reproducibility:
+  command: "just reproduce P007"

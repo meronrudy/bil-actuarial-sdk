@@ -1,0 +1,60 @@
+[build-system]
+requires = ["hatchling>=1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "bil-actuarial-sdk"
+version = "0.1.0"
+description = "Dissertation-grade actuarial evidence SDK and proof-object registry."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [
+  { name = "Meron Rudy Tewelde" }
+]
+keywords = [
+  "actuarial",
+  "evidence-preservation",
+  "institutional-holonomy",
+  "proof-objects",
+  "reproducible-research"
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Topic :: Scientific/Engineering"
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+  "jsonschema>=4.23.0",
+  "pre-commit>=3.8.0",
+  "pytest>=8.3.2",
+  "PyYAML>=6.0.2",
+  "ruff>=0.6.9",
+]
+docs = [
+  "jupyter-book>=1.0.3,<2",
+]
+
+[project.scripts]
+bil-actuarial = "bil_actuarial.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["python/bil_actuarial"]
+
+[tool.pytest.ini_options]
+pythonpath = ["python"]
+addopts = "-q"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]

@@ -1,0 +1,35 @@
+{
+  "EPI": 0.8,
+  "IHS": 0.2,
+  "bundleId": "urn:uuid:4528ca4a-92cb-54dc-a8e8-0d7a51a15d15",
+  "components": {
+    "accountability": 0.9,
+    "controls": 0.7,
+    "inputState": 0.9,
+    "legalContext": 0.7,
+    "modelState": 0.85,
+    "provenance": 0.8,
+    "reconstructability": 0.75,
+    "temporalOrder": 0.8
+  },
+  "decisionId": "claims-triage-0001",
+  "method": "path_weighted_holonomy",
+  "pathSummary": {
+    "averageStepDrift": 0.1,
+    "maxStepDrift": 0.1,
+    "originDrift": 0.1,
+    "originLabel": "initial-ingest",
+    "steps": 2,
+    "terminalLabel": "terminal"
+  },
+  "weights": {
+    "accountability": 1.0,
+    "controls": 1.0,
+    "inputState": 1.0,
+    "legalContext": 1.0,
+    "modelState": 1.0,
+    "provenance": 1.0,
+    "reconstructability": 1.0,
+    "temporalOrder": 1.0
+  }
+}

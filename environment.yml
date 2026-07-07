@@ -1,0 +1,10 @@
+name: bil-actuarial-sdk
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - rust
+  - jupyterlab
+  - pip:
+      - -e .[dev,docs]

@@ -1,0 +1,19 @@
+[workspace]
+members = [
+  "crates/bil-core",
+  "crates/bil-evidence",
+  "crates/bil-epi",
+  "crates/bil-holonomy",
+  "crates/bil-risk",
+  "crates/bil-report",
+  "crates/bil-axle-adapter",
+  "crates/bil-wasm"
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["Meron Rudy Tewelde"]
+repository = "https://github.com/mech-lab/bil-actuarial-sdk"

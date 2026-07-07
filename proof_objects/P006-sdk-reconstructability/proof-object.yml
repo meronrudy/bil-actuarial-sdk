@@ -1,0 +1,13 @@
+id: P006
+title: SDK Reconstructability
+claim: >
+  Deterministic evidence infrastructure makes decision reconstruction operationally testable.
+status: draft
+dissertation_chapter: 7
+sdk_modules:
+  - crates/bil-report
+  - python/bil_actuarial/proof_registry.py
+tests:
+  - tests/test_core.py
+reproducibility:
+  command: "just reproduce P006"

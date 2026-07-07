@@ -1,0 +1,18 @@
+{
+  "decisionId": "underwriting-decision-0001",
+  "invariants": {
+    "provenance": 0.9,
+    "modelState": 0.95,
+    "inputState": 0.9,
+    "controls": 0.8,
+    "accountability": 1.0,
+    "temporalOrder": 0.9,
+    "legalContext": 0.8,
+    "reconstructability": 0.85
+  },
+  "metadata": {
+    "product": "underwriting",
+    "synthetic": true
+  },
+  "pathHistory": []
+}

@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mech-lab.example/schemas/evidence-bundle.v1.schema.json",
+  "title": "Evidence Bundle v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["bundleId", "decisionId", "invariants", "pathHistory"],
+  "properties": {
+    "bundleId": {
+      "type": "string"
+    },
+    "decisionId": {
+      "type": "string"
+    },
+    "metadata": {
+      "type": "object"
+    },
+    "pathHistory": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["label", "invariants"],
+        "properties": {
+          "label": { "type": "string" },
+          "invariants": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "provenance",
+              "modelState",
+              "inputState",
+              "controls",
+              "accountability",
+              "temporalOrder",
+              "legalContext",
+              "reconstructability"
+            ],
+            "properties": {
+              "provenance": { "type": "number", "minimum": 0, "maximum": 1 },
+              "modelState": { "type": "number", "minimum": 0, "maximum": 1 },
+              "inputState": { "type": "number", "minimum": 0, "maximum": 1 },
+              "controls": { "type": "number", "minimum": 0, "maximum": 1 },
+              "accountability": { "type": "number", "minimum": 0, "maximum": 1 },
+              "temporalOrder": { "type": "number", "minimum": 0, "maximum": 1 },
+              "legalContext": { "type": "number", "minimum": 0, "maximum": 1 },
+              "reconstructability": { "type": "number", "minimum": 0, "maximum": 1 }
+            }
+          }
+        }
+      }
+    },
+    "invariants": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provenance",
+        "modelState",
+        "inputState",
+        "controls",
+        "accountability",
+        "temporalOrder",
+        "legalContext",
+        "reconstructability"
+      ],
+      "properties": {
+        "provenance": { "type": "number", "minimum": 0, "maximum": 1 },
+        "modelState": { "type": "number", "minimum": 0, "maximum": 1 },
+        "inputState": { "type": "number", "minimum": 0, "maximum": 1 },
+        "controls": { "type": "number", "minimum": 0, "maximum": 1 },
+        "accountability": { "type": "number", "minimum": 0, "maximum": 1 },
+        "temporalOrder": { "type": "number", "minimum": 0, "maximum": 1 },
+        "legalContext": { "type": "number", "minimum": 0, "maximum": 1 },
+        "reconstructability": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    }
+  }
+}

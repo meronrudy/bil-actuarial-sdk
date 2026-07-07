@@ -1,0 +1,29 @@
+{
+  "bundleId": "urn:uuid:8c649c03-8aa4-5821-95d4-fd4f1104a0e9",
+  "decisionId": "governance-review-0001",
+  "invariants": {
+    "provenance": 0.95,
+    "modelState": 0.95,
+    "inputState": 0.9,
+    "controls": 0.9,
+    "accountability": 1.0,
+    "temporalOrder": 0.95,
+    "legalContext": 0.85,
+    "reconstructability": 0.9
+  },
+  "pathHistory": [
+    {
+      "label": "approval-packet",
+      "invariants": {
+        "provenance": 1.0,
+        "modelState": 1.0,
+        "inputState": 0.95,
+        "controls": 0.95,
+        "accountability": 1.0,
+        "temporalOrder": 1.0,
+        "legalContext": 0.9,
+        "reconstructability": 0.95
+      }
+    }
+  ]
+}

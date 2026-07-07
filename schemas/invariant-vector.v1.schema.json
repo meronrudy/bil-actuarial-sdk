@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mech-lab.example/schemas/invariant-vector.v1.schema.json",
+  "title": "Invariant Vector v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["bundleId", "decisionId", "vector"],
+  "properties": {
+    "bundleId": {
+      "type": "string"
+    },
+    "decisionId": {
+      "type": "string"
+    },
+    "vector": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["P", "M", "I", "C", "A", "Theta", "J", "R"],
+      "properties": {
+        "P": { "type": "number", "minimum": 0, "maximum": 1 },
+        "M": { "type": "number", "minimum": 0, "maximum": 1 },
+        "I": { "type": "number", "minimum": 0, "maximum": 1 },
+        "C": { "type": "number", "minimum": 0, "maximum": 1 },
+        "A": { "type": "number", "minimum": 0, "maximum": 1 },
+        "Theta": { "type": "number", "minimum": 0, "maximum": 1 },
+        "J": { "type": "number", "minimum": 0, "maximum": 1 },
+        "R": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    }
+  }
+}

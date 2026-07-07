@@ -1,0 +1,9 @@
+baseline:
+  epi: 0.95
+  ihs: 0.05
+monitoring:
+  epi: 0.80
+  ihs: 0.20
+intervention:
+  epi: 0.60
+  ihs: 0.40

@@ -1,0 +1,40 @@
+{
+  "pathHistory": [
+    {
+      "label": "intake",
+      "invariants": {
+        "provenance": 1.0,
+        "modelState": 0.95,
+        "inputState": 1.0,
+        "controls": 0.95,
+        "accountability": 1.0,
+        "temporalOrder": 0.95,
+        "legalContext": 0.9,
+        "reconstructability": 0.95
+      }
+    },
+    {
+      "label": "handoff",
+      "invariants": {
+        "provenance": 0.65,
+        "modelState": 0.7,
+        "inputState": 0.7,
+        "controls": 0.5,
+        "accountability": 0.75,
+        "temporalOrder": 0.65,
+        "legalContext": 0.45,
+        "reconstructability": 0.55
+      }
+    }
+  ],
+  "invariants": {
+    "provenance": 0.4,
+    "modelState": 0.5,
+    "inputState": 0.5,
+    "controls": 0.3,
+    "accountability": 0.6,
+    "temporalOrder": 0.5,
+    "legalContext": 0.2,
+    "reconstructability": 0.4
+  }
+}

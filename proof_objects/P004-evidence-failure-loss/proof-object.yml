@@ -1,0 +1,18 @@
+id: P004
+title: Evidence Failure Loss
+claim: >
+  Evidence failure contributes a distinct actuarial loss component.
+status: experimental
+dissertation_chapter: 5
+sdk_modules:
+  - crates/bil-risk
+math_ref: docs/dissertation/05-actuarial-loss-model.md
+code_ref: python/bil_actuarial/reports.py
+test_ref: tests/test_reports.py
+data_ref: examples/ai-credit-decision/raw.json
+doc_ref: docs/dissertation/05-actuarial-loss-model.md
+output_ref: proof_objects/P004-evidence-failure-loss/output/actuarial_report.json
+tests:
+  - tests/test_reports.py
+reproducibility:
+  command: "just reproduce P004"

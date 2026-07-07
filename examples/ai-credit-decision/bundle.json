@@ -1,0 +1,19 @@
+{
+  "bundleId": "urn:uuid:516a4669-a4be-5747-aebd-fe0c3835e63d",
+  "decisionId": "credit-decision-0001",
+  "invariants": {
+    "accountability": 1.0,
+    "controls": 0.5,
+    "inputState": 1.0,
+    "legalContext": 0.5,
+    "modelState": 1.0,
+    "provenance": 1.0,
+    "reconstructability": 1.0,
+    "temporalOrder": 1.0
+  },
+  "metadata": {
+    "product": "credit-decision",
+    "synthetic": true
+  },
+  "pathHistory": []
+}

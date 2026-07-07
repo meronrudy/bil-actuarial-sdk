@@ -1,0 +1,20 @@
+format: jb-book
+root: index
+chapters:
+  - file: dissertation/00-overview
+    sections:
+      - file: dissertation/01-problem
+      - file: dissertation/02-transported-decision
+      - file: dissertation/03-invariant-geometry
+      - file: dissertation/04-institutional-holonomy
+      - file: dissertation/05-actuarial-loss-model
+      - file: dissertation/06-simulation-study
+      - file: dissertation/07-sdk-architecture
+      - file: dissertation/08-conclusion
+  - file: api/index
+  - file: sdk/canonical-flow
+  - file: proof-objects/index
+  - file: simulations/index
+  - file: appendices/index
+    sections:
+      - file: appendices/repo-hygiene

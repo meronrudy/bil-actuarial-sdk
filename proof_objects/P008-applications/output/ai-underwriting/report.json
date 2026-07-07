@@ -1,0 +1,13 @@
+{
+  "bundleId": "urn:uuid:6f505d9a-af18-5f99-aeca-0f8c90bcf190",
+  "decisionId": "underwriting-decision-0001",
+  "evidenceMetrics": {
+    "EPI": 0.8875,
+    "IHS": 0.1125
+  },
+  "expectedLossModifier": 1.072,
+  "policyVersion": "2026-07-06",
+  "reserveAdjustment": 0.016875,
+  "tailRiskFlag": "mild",
+  "underwritingClass": "monitoring"
+}

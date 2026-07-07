@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "BIL Actuarial SDK"
+message: "If you use this software or its proof objects, please cite it as below."
+authors:
+  - family-names: "Tewelde"
+    given-names: "Meron Rudy"
+version: "0.1.0"
+date-released: "2026-07-06"
+repository-code: "https://github.com/mech-lab/bil-actuarial-sdk"
+abstract: >
+  A dissertation-grade actuarial evidence SDK for scoring evidence
+  preservation and institutional holonomy in AI-enabled financial decisions.
+keywords:
+  - actuarial science
+  - AI assurance
+  - evidence preservation
+  - institutional holonomy
+  - reproducible research
+license: "MIT"

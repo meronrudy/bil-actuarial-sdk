@@ -1,0 +1,34 @@
+name: release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  release-bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install dependencies
+        run: python -m pip install -e ".[dev,docs]"
+      - name: Validate repository
+        run: |
+          make quality
+          make validate
+          PYTHONPATH=python python -m bil_actuarial.cli reproduce P002
+          PYTHONPATH=python python -m bil_actuarial.cli reproduce P003
+          PYTHONPATH=python python -m bil_actuarial.cli reproduce P004
+          PYTHONPATH=python python -m bil_actuarial.cli reproduce P005
+          PYTHONPATH=python python -m bil_actuarial.cli figures
+          PYTHONPATH=python python -m bil_actuarial.cli build-docs
+      - name: Package artifact bundle
+        run: tar -czf bil-actuarial-sdk-${GITHUB_REF_NAME}.tar.gz README.md CITATION.cff codemeta.json docs proof_objects schemas python crates examples reports data notebooks simulations REPO_HYGIENE.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-bundle
+          path: bil-actuarial-sdk-*.tar.gz

@@ -1,0 +1,20 @@
+{
+  "claimId": "P003",
+  "claimText": "The discrepancy between the original invariant state of an AI-enabled decision and its reconstructed state can be represented as an institutional holonomy score.\n",
+  "codeRef": "python/bil_actuarial/holonomy.py",
+  "created": "2026-07-06",
+  "dataRef": "examples/ai-credit-decision/raw.json",
+  "docRef": "docs/dissertation/04-institutional-holonomy.md",
+  "hash": "e6d473ac06d1cf4c4d38e2b1eac94982c5cc9a9b58a267bbc6beb2ff0ed35edd",
+  "inputBundle": "urn:uuid:516a4669-a4be-5747-aebd-fe0c3835e63d",
+  "mathRef": "proof_objects/P003-institutional-holonomy/formalization.tex",
+  "method": "weighted_metric_distance",
+  "outputRef": "proof_objects/P003-institutional-holonomy/output/run-0001.json",
+  "proofObjectId": "P003-run-e6d473ac",
+  "reproducibilityCommand": "just reproduce P003",
+  "result": {
+    "EPI": 0.875,
+    "IHS": 0.125
+  },
+  "testRef": "tests/test_holonomy_score.py"
+}

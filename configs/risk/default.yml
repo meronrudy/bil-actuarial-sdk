@@ -1,0 +1,15 @@
+policyVersion: "2026-07-06"
+loss:
+  ihsMultiplier: 0.64
+  epiPenaltyThreshold: 0.85
+  epiPenaltyMultiplier: 0.10
+reserve:
+  ihsMultiplier: 0.15
+  epiPenaltyThreshold: 0.80
+  epiPenaltyMultiplier: 0.05
+tailRiskThresholds:
+  moderate: 0.20
+  severe: 0.40
+underwritingThresholds:
+  preferred: 0.90
+  monitoring: 0.75

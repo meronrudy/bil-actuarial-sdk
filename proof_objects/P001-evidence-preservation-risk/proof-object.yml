@@ -1,0 +1,12 @@
+id: P001
+title: Evidence Preservation Risk
+claim: >
+  AI risk frameworks omit evidence failure as a distinct loss-bearing object.
+status: draft
+dissertation_chapter: 1
+sdk_modules:
+  - docs/theory/problem.md
+tests:
+  - tests/test_core.py
+reproducibility:
+  command: "just reproduce P001"

@@ -1,0 +1,18 @@
+id: P002
+title: Transported Decision
+claim: >
+  The insurable object is the institutional decision lifecycle rather than the model output alone.
+status: experimental
+dissertation_chapter: 2
+sdk_modules:
+  - crates/bil-core
+math_ref: docs/dissertation/02-transported-decision.md
+code_ref: python/bil_actuarial/evidence.py
+test_ref: tests/test_core.py
+data_ref: examples/ai-credit-decision/raw.json
+doc_ref: docs/dissertation/02-transported-decision.md
+output_ref: proof_objects/P002-transported-decision/output/invariant_vector.json
+tests:
+  - tests/test_core.py
+reproducibility:
+  command: "just reproduce P002"

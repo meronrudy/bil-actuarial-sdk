@@ -1,0 +1,14 @@
+{
+  "bundleId": "urn:uuid:516a4669-a4be-5747-aebd-fe0c3835e63d",
+  "decisionId": "credit-decision-0001",
+  "vector": {
+    "A": 1.0,
+    "C": 0.5,
+    "I": 1.0,
+    "J": 0.5,
+    "M": 1.0,
+    "P": 1.0,
+    "R": 1.0,
+    "Theta": 1.0
+  }
+}

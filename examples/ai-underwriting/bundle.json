@@ -1,0 +1,15 @@
+{
+  "bundleId": "urn:uuid:6f505d9a-af18-5f99-aeca-0f8c90bcf190",
+  "decisionId": "underwriting-decision-0001",
+  "invariants": {
+    "provenance": 0.9,
+    "modelState": 0.95,
+    "inputState": 0.9,
+    "controls": 0.8,
+    "accountability": 1.0,
+    "temporalOrder": 0.9,
+    "legalContext": 0.8,
+    "reconstructability": 0.85
+  },
+  "pathHistory": []
+}

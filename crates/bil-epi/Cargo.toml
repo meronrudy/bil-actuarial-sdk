@@ -1,0 +1,11 @@
+[package]
+name = "bil-epi"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Evidence Preservation Index scoring crate."
+
+[lib]
+path = "src/lib.rs"

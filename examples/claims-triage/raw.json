@@ -1,0 +1,32 @@
+{
+  "decisionId": "claims-triage-0001",
+  "invariants": {
+    "provenance": 0.8,
+    "modelState": 0.85,
+    "inputState": 0.9,
+    "controls": 0.7,
+    "accountability": 0.9,
+    "temporalOrder": 0.8,
+    "legalContext": 0.7,
+    "reconstructability": 0.75
+  },
+  "metadata": {
+    "product": "claims-triage",
+    "synthetic": true
+  },
+  "pathHistory": [
+    {
+      "label": "initial-ingest",
+      "invariants": {
+        "provenance": 0.95,
+        "modelState": 0.9,
+        "inputState": 0.95,
+        "controls": 0.85,
+        "accountability": 0.95,
+        "temporalOrder": 0.9,
+        "legalContext": 0.85,
+        "reconstructability": 0.85
+      }
+    }
+  ]
+}

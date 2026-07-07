@@ -1,0 +1,8 @@
+title: BIL Actuarial SDK
+author: Meron Rudy Tewelde
+only_build_toc_files: true
+execute:
+  execute_notebooks: off
+parse:
+  myst_enable_extensions:
+    - colon_fence

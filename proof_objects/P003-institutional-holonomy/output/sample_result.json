@@ -1,0 +1,27 @@
+{
+  "EPI": 0.875,
+  "IHS": 0.125,
+  "bundleId": "urn:uuid:516a4669-a4be-5747-aebd-fe0c3835e63d",
+  "components": {
+    "accountability": 1.0,
+    "controls": 0.5,
+    "inputState": 1.0,
+    "legalContext": 0.5,
+    "modelState": 1.0,
+    "provenance": 1.0,
+    "reconstructability": 1.0,
+    "temporalOrder": 1.0
+  },
+  "decisionId": "credit-decision-0001",
+  "method": "weighted_metric_distance",
+  "weights": {
+    "accountability": 1.0,
+    "controls": 1.0,
+    "inputState": 1.0,
+    "legalContext": 1.0,
+    "modelState": 1.0,
+    "provenance": 1.0,
+    "reconstructability": 1.0,
+    "temporalOrder": 1.0
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "decisionId": "credit-decision-0001",
+  "invariants": {
+    "provenance": 1.0,
+    "modelState": 1.0,
+    "inputState": 1.0,
+    "controls": 0.5,
+    "accountability": 1.0,
+    "temporalOrder": 1.0,
+    "legalContext": 0.5,
+    "reconstructability": 1.0
+  },
+  "metadata": {
+    "product": "credit-decision",
+    "synthetic": true
+  },
+  "pathHistory": []
+}

@@ -1,0 +1,38 @@
+name: proof-objects
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  proof-objects:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Python dependencies
+        run: python -m pip install -e ".[dev]"
+      - name: Validate schemas
+        run: PYTHONPATH=python python -m bil_actuarial.cli validate-schemas
+      - name: Validate registry
+        run: PYTHONPATH=python python -m bil_actuarial.cli validate-registry
+      - name: Validate examples
+        run: PYTHONPATH=python python -m bil_actuarial.cli validate-examples
+      - name: Reproduce P002
+        run: PYTHONPATH=python python -m bil_actuarial.cli reproduce P002
+      - name: Reproduce P003
+        run: PYTHONPATH=python python -m bil_actuarial.cli reproduce P003
+      - name: Reproduce P004
+        run: PYTHONPATH=python python -m bil_actuarial.cli reproduce P004
+      - name: Reproduce P005
+        run: PYTHONPATH=python python -m bil_actuarial.cli reproduce P005
+      - uses: actions/upload-artifact@v4
+        with:
+          name: proof-objects
+          path: |
+            proof_objects/P002-transported-decision/output/
+            proof_objects/P003-institutional-holonomy/output/
+            proof_objects/P004-evidence-failure-loss/output/
+            proof_objects/P005-tvar-ordering/output/

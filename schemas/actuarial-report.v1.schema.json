@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mech-lab.example/schemas/actuarial-report.v1.schema.json",
+  "title": "Actuarial Report v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "bundleId",
+    "decisionId",
+    "policyVersion",
+    "evidenceMetrics",
+    "expectedLossModifier",
+    "tailRiskFlag",
+    "underwritingClass",
+    "reserveAdjustment"
+  ],
+  "properties": {
+    "bundleId": { "type": "string" },
+    "decisionId": { "type": "string" },
+    "policyVersion": { "type": "string" },
+    "evidenceMetrics": {
+      "type": "object",
+      "required": ["EPI", "IHS"],
+      "additionalProperties": false,
+      "properties": {
+        "EPI": { "type": "number", "minimum": 0, "maximum": 1 },
+        "IHS": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "expectedLossModifier": { "type": "number" },
+    "tailRiskFlag": { "type": "string" },
+    "underwritingClass": { "type": "string" },
+    "reserveAdjustment": { "type": "number" }
+  }
+}

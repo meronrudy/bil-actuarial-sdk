@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mech-lab.example/schemas/proof-object.v1.schema.json",
+  "title": "Proof Object v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "proofObjectId",
+    "claimId",
+    "claimText",
+    "inputBundle",
+    "method",
+    "result",
+    "mathRef",
+    "codeRef",
+    "testRef",
+    "dataRef",
+    "outputRef",
+    "docRef",
+    "reproducibilityCommand",
+    "hash",
+    "created"
+  ],
+  "properties": {
+    "proofObjectId": { "type": "string" },
+    "claimId": { "type": "string" },
+    "claimText": { "type": "string" },
+    "inputBundle": { "type": "string" },
+    "method": { "type": "string" },
+    "result": {
+      "type": "object",
+      "required": ["EPI", "IHS"],
+      "additionalProperties": false,
+      "properties": {
+        "EPI": { "type": "number", "minimum": 0, "maximum": 1 },
+        "IHS": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "mathRef": { "type": "string" },
+    "codeRef": { "type": "string" },
+    "testRef": { "type": "string" },
+    "dataRef": { "type": "string" },
+    "outputRef": { "type": "string" },
+    "docRef": { "type": "string" },
+    "reproducibilityCommand": { "type": "string" },
+    "hash": { "type": "string" },
+    "created": { "type": "string" }
+  }
+}

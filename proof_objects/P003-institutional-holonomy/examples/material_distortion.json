@@ -1,0 +1,27 @@
+{
+  "pathHistory": [
+    {
+      "label": "initial-packet",
+      "invariants": {
+        "provenance": 0.95,
+        "modelState": 0.9,
+        "inputState": 0.95,
+        "controls": 0.85,
+        "accountability": 0.95,
+        "temporalOrder": 0.9,
+        "legalContext": 0.8,
+        "reconstructability": 0.85
+      }
+    }
+  ],
+  "invariants": {
+    "provenance": 0.8,
+    "modelState": 0.8,
+    "inputState": 0.9,
+    "controls": 0.7,
+    "accountability": 0.9,
+    "temporalOrder": 0.8,
+    "legalContext": 0.6,
+    "reconstructability": 0.75
+  }
+}

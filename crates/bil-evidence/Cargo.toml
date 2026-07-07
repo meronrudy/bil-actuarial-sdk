@@ -1,0 +1,11 @@
+[package]
+name = "bil-evidence"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Evidence bundle primitives for the BIL Actuarial SDK."
+
+[lib]
+path = "src/lib.rs"

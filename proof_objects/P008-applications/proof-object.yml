@@ -1,0 +1,18 @@
+id: P008
+title: Applications
+claim: >
+  The framework supports underwriting, reserving, audit, and AI assurance workflows.
+status: draft
+dissertation_chapter: 8
+sdk_modules:
+  - examples
+  - reports
+code_ref: python/bil_actuarial/reports.py
+test_ref: tests/test_cli.py
+data_ref: examples/ai-underwriting/raw.json
+doc_ref: docs/dissertation/08-conclusion.md
+output_ref: proof_objects/P008-applications/output/ai-underwriting/report.json
+tests:
+  - tests/test_cli.py
+reproducibility:
+  command: "just reproduce P008"

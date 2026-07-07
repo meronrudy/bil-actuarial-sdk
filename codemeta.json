@@ -1,0 +1,28 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "BIL Actuarial SDK",
+  "version": "0.1.0",
+  "description": "A research-operating system for actuarial evidence bundles, invariant vectors, holonomy scoring, proof objects, and dissertation-linked reproducibility.",
+  "codeRepository": "https://github.com/mech-lab/bil-actuarial-sdk",
+  "license": "https://spdx.org/licenses/MIT.html",
+  "programmingLanguage": [
+    "Python",
+    "Rust"
+  ],
+  "keywords": [
+    "actuarial science",
+    "AI assurance",
+    "evidence preservation",
+    "institutional holonomy",
+    "proof objects",
+    "reproducible research"
+  ],
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "Meron Rudy",
+      "familyName": "Tewelde"
+    }
+  ]
+}

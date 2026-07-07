@@ -1,0 +1,30 @@
+{
+  "baseLoss": 100000.0,
+  "results": [
+    {
+      "epi": 0.95,
+      "expectedLoss": 139696.72686,
+      "ihs": 0.05,
+      "scenario": "baseline",
+      "tvar": 243804.839774
+    },
+    {
+      "epi": 0.6,
+      "expectedLoss": 246054.868142,
+      "ihs": 0.4,
+      "scenario": "intervention",
+      "tvar": 560242.13149
+    },
+    {
+      "epi": 0.8,
+      "expectedLoss": 183331.000499,
+      "ihs": 0.2,
+      "scenario": "monitoring",
+      "tvar": 358589.196769
+    }
+  ],
+  "seed": 7,
+  "simulationId": "tvar-7",
+  "tailQuantile": 0.95,
+  "trials": 1000
+}

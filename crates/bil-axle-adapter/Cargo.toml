@@ -1,0 +1,11 @@
+[package]
+name = "bil-axle-adapter"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Adapter crate for ingesting formal proof artifacts into BIL."
+
+[lib]
+path = "src/lib.rs"

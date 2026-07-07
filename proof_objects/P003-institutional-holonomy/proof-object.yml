@@ -1,0 +1,26 @@
+id: P003
+title: Institutional Holonomy Score
+claim: >
+  The discrepancy between the original invariant state of an AI-enabled
+  decision and its reconstructed state can be represented as an
+  institutional holonomy score.
+status: experimental
+dissertation_chapter: 4
+paper_section: "Institutional Holonomy"
+sdk_modules:
+  - crates/bil-holonomy
+  - python/bil_actuarial/holonomy.py
+math_ref: proof_objects/P003-institutional-holonomy/formalization.tex
+code_ref: python/bil_actuarial/holonomy.py
+test_ref: tests/test_holonomy_score.py
+data_ref: examples/ai-credit-decision/raw.json
+doc_ref: docs/dissertation/04-institutional-holonomy.md
+output_ref: proof_objects/P003-institutional-holonomy/output/run-0001.json
+inputs:
+  - schemas/invariant-vector.v1.schema.json
+outputs:
+  - schemas/proof-object.v1.schema.json
+tests:
+  - proof_objects/P003-institutional-holonomy/tests/test_holonomy_score.py
+reproducibility:
+  command: "just reproduce P003"

@@ -1,0 +1,18 @@
+id: P005
+title: TVaR Ordering
+claim: >
+  Lower evidence preservation and higher holonomy worsen tail ordering under fixed model error.
+status: experimental
+dissertation_chapter: 6
+sdk_modules:
+  - simulations/tvar_comparison
+math_ref: docs/dissertation/06-simulation-study.md
+code_ref: python/bil_actuarial/simulation.py
+test_ref: tests/test_simulation.py
+data_ref: configs/simulation/tvar.yml
+doc_ref: docs/dissertation/06-simulation-study.md
+output_ref: proof_objects/P005-tvar-ordering/output/simulation_result.json
+tests:
+  - tests/test_simulation.py
+reproducibility:
+  command: "just reproduce P005"

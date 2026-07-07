@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <rect width="960" height="540" fill="#f8f4ec" />
+  <text x="60" y="80" fill="#143642" font-family="Georgia, serif" font-size="36">EPI and IHS for Canonical Credit Decision</text>
+  <rect x="120" y="180" width="542" height="70" fill="#2a9d8f" rx="12" />
+  <rect x="120" y="300" width="77" height="70" fill="#e76f51" rx="12" />
+  <text x="120" y="165" fill="#143642" font-family="Courier New, monospace" font-size="24">EPI 0.875</text>
+  <text x="120" y="285" fill="#143642" font-family="Courier New, monospace" font-size="24">IHS 0.125</text>
+</svg>
