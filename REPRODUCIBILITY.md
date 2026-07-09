@@ -13,6 +13,8 @@ just reproduce P002
 just reproduce P003
 just reproduce P004
 just reproduce P005
+just reproduce P006
+just reproduce P007
 just reproduce P008
 just figures
 just docs

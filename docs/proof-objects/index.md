@@ -17,4 +17,7 @@ Implemented proof chains currently include:
 - `P004` actuarial loss transformation
 - `P005` deterministic TVaR simulation
 - `P006` reconstructability check over the canonical audit-assurance pack
+- `P007` deterministic SDK manifest
 - `P008` underwriting, reserving, and audit-assurance application packs
+
+`P001` remains draft while the Chapter 1 problem statement is being converted into an executable research artifact.

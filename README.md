@@ -18,6 +18,8 @@ AI decisions become insurable only when their evidentiary invariants survive ins
 3. Proof-object registry
 4. Documentation and dissertation companion site
 
+Implemented proof claims currently run from `P002` through `P008`. `P001` remains draft.
+
 ## Dissertation Map
 | Chapter | Topic | Module | Proof Object |
 | --- | --- | --- | --- |
@@ -67,6 +69,8 @@ If `just` is not installed locally, use the equivalent `make quality`, `make val
 - `just validate` validates schemas, registry, docs, examples, and repo policy.
 - `just reproduce P003` recomputes the sample holonomy result and report.
 - `just reproduce P005` recomputes the simulation study output.
+- `just reproduce P006` recomputes the reconstructability check for the canonical audit-assurance pack.
+- `just reproduce P007` recomputes the deterministic SDK manifest.
 - `just reproduce P008` recomputes the official underwriting, reserving, and audit-assurance packs.
 - `just figures` refreshes dissertation figure assets.
 
