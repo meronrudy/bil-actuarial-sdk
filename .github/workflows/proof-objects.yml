@@ -30,6 +30,8 @@ jobs:
         run: PYTHONPATH=python python -m bil_actuarial.cli reproduce P005
       - name: Reproduce P006
         run: PYTHONPATH=python python -m bil_actuarial.cli reproduce P006
+      - name: Reproduce P007
+        run: PYTHONPATH=python python -m bil_actuarial.cli reproduce P007
       - name: Reproduce P008
         run: PYTHONPATH=python python -m bil_actuarial.cli reproduce P008
       - uses: actions/upload-artifact@v4
@@ -41,4 +43,5 @@ jobs:
             proof_objects/P004-evidence-failure-loss/output/
             proof_objects/P005-tvar-ordering/output/
             proof_objects/P006-sdk-reconstructability/output/
+            proof_objects/P007-deterministic-evidence-infrastructure/output/
             proof_objects/P008-applications/output/

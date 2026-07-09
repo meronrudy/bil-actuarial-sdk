@@ -133,6 +133,21 @@ class CliTests(unittest.TestCase):
         self.assertTrue((output_dir / "reconstructability_check.json").exists())
         self.assertTrue((output_dir / "sample_report.md").exists())
 
+    def test_reproduce_p007_writes_sdk_manifest_outputs(self) -> None:
+        env = os.environ.copy()
+        env["PYTHONPATH"] = "python"
+        subprocess.run(
+            ["python3", "-m", "bil_actuarial.cli", "reproduce", "P007"],
+            cwd=repo_root(),
+            check=True,
+            env=env,
+        )
+        output_dir = (
+            repo_root() / "proof_objects" / "P007-deterministic-evidence-infrastructure" / "output"
+        )
+        self.assertTrue((output_dir / "sdk_manifest.json").exists())
+        self.assertTrue((output_dir / "sample_report.md").exists())
+
     def test_reproduce_unknown_claim_fails(self) -> None:
         env = os.environ.copy()
         env["PYTHONPATH"] = "python"

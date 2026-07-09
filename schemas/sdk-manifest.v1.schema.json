@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mech-lab.example/schemas/sdk-manifest.v1.schema.json",
+  "title": "SDK Manifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "manifestId",
+    "sdkVersion",
+    "publicCommands",
+    "schemas",
+    "implementedProofClaims",
+    "pythonModules",
+    "rustModules",
+    "reproducibilityEntrypoints"
+  ],
+  "properties": {
+    "manifestId": { "type": "string" },
+    "sdkVersion": { "type": "string" },
+    "publicCommands": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "schemas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "path"],
+        "properties": {
+          "kind": { "type": "string" },
+          "path": { "type": "string" }
+        }
+      }
+    },
+    "implementedProofClaims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title", "status", "module", "manifestRef", "outputRef", "reproduce"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "status": { "type": "string" },
+          "module": { "type": "string" },
+          "manifestRef": { "type": "string" },
+          "outputRef": { "type": "string" },
+          "reproduce": { "type": "string" }
+        }
+      }
+    },
+    "pythonModules": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "rustModules": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "reproducibilityEntrypoints": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

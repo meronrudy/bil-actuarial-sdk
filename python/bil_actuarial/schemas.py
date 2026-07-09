@@ -16,6 +16,7 @@ SCHEMA_FILES = {
     "actuarial-report": "actuarial-report.v1.schema.json",
     "simulation-result": "simulation-result.v1.schema.json",
     "reconstructability-check": "reconstructability-check.v1.schema.json",
+    "sdk-manifest": "sdk-manifest.v1.schema.json",
 }
 
 

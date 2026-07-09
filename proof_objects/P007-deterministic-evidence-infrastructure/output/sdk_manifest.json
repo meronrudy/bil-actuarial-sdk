@@ -1,0 +1,155 @@
+{
+  "implementedProofClaims": [
+    {
+      "id": "P002",
+      "manifestRef": "proof_objects/P002-transported-decision/proof-object.yml",
+      "module": "crates/bil-core",
+      "outputRef": "proof_objects/P002-transported-decision/output/invariant_vector.json",
+      "reproduce": "just reproduce P002",
+      "status": "experimental",
+      "title": "Transported Decision"
+    },
+    {
+      "id": "P003",
+      "manifestRef": "proof_objects/P003-institutional-holonomy/proof-object.yml",
+      "module": "crates/bil-holonomy",
+      "outputRef": "proof_objects/P003-institutional-holonomy/output/run-0001.json",
+      "reproduce": "just reproduce P003",
+      "status": "experimental",
+      "title": "Institutional Holonomy Score"
+    },
+    {
+      "id": "P004",
+      "manifestRef": "proof_objects/P004-evidence-failure-loss/proof-object.yml",
+      "module": "crates/bil-risk",
+      "outputRef": "proof_objects/P004-evidence-failure-loss/output/actuarial_report.json",
+      "reproduce": "just reproduce P004",
+      "status": "experimental",
+      "title": "Evidence Failure Loss"
+    },
+    {
+      "id": "P005",
+      "manifestRef": "proof_objects/P005-tvar-ordering/proof-object.yml",
+      "module": "simulations/tvar_comparison",
+      "outputRef": "proof_objects/P005-tvar-ordering/output/simulation_result.json",
+      "reproduce": "just reproduce P005",
+      "status": "experimental",
+      "title": "TVaR Ordering"
+    },
+    {
+      "id": "P006",
+      "manifestRef": "proof_objects/P006-sdk-reconstructability/proof-object.yml",
+      "module": "python/bil_actuarial/reconstructability.py",
+      "outputRef": "proof_objects/P006-sdk-reconstructability/output/reconstructability_check.json",
+      "reproduce": "just reproduce P006",
+      "status": "experimental",
+      "title": "SDK Reconstructability"
+    },
+    {
+      "id": "P007",
+      "manifestRef": "proof_objects/P007-deterministic-evidence-infrastructure/proof-object.yml",
+      "module": "python/bil_actuarial/sdk_manifest.py",
+      "outputRef": "proof_objects/P007-deterministic-evidence-infrastructure/output/sdk_manifest.json",
+      "reproduce": "just reproduce P007",
+      "status": "experimental",
+      "title": "Deterministic Evidence Infrastructure"
+    },
+    {
+      "id": "P008",
+      "manifestRef": "proof_objects/P008-applications/proof-object.yml",
+      "module": "examples",
+      "outputRef": "proof_objects/P008-applications/output/ai-underwriting/run-0001.json",
+      "reproduce": "just reproduce P008",
+      "status": "experimental",
+      "title": "Applications"
+    }
+  ],
+  "manifestId": "P007-sdk-manifest-v1",
+  "publicCommands": [
+    "bundle",
+    "invariants",
+    "score",
+    "report",
+    "proof-object",
+    "simulate",
+    "validate-registry",
+    "validate-docs",
+    "build-docs",
+    "validate-schemas",
+    "validate-examples",
+    "check-hygiene",
+    "reproduce",
+    "figures"
+  ],
+  "pythonModules": [
+    "python/bil_actuarial/__init__.py",
+    "python/bil_actuarial/__main__.py",
+    "python/bil_actuarial/applications.py",
+    "python/bil_actuarial/cli.py",
+    "python/bil_actuarial/config.py",
+    "python/bil_actuarial/docs.py",
+    "python/bil_actuarial/errors.py",
+    "python/bil_actuarial/evidence.py",
+    "python/bil_actuarial/holonomy.py",
+    "python/bil_actuarial/hygiene.py",
+    "python/bil_actuarial/proof_registry.py",
+    "python/bil_actuarial/reconstructability.py",
+    "python/bil_actuarial/reports.py",
+    "python/bil_actuarial/schemas.py",
+    "python/bil_actuarial/sdk_manifest.py",
+    "python/bil_actuarial/simulation.py"
+  ],
+  "reproducibilityEntrypoints": [
+    "just quality",
+    "just validate",
+    "just docs",
+    "just reproduce P002",
+    "just reproduce P003",
+    "just reproduce P004",
+    "just reproduce P005",
+    "just reproduce P006",
+    "just reproduce P007",
+    "just reproduce P008"
+  ],
+  "rustModules": [
+    "crates/bil-axle-adapter",
+    "crates/bil-core",
+    "crates/bil-epi",
+    "crates/bil-evidence",
+    "crates/bil-holonomy",
+    "crates/bil-report",
+    "crates/bil-risk",
+    "crates/bil-wasm"
+  ],
+  "schemas": [
+    {
+      "kind": "actuarial-report",
+      "path": "schemas/actuarial-report.v1.schema.json"
+    },
+    {
+      "kind": "evidence-bundle",
+      "path": "schemas/evidence-bundle.v1.schema.json"
+    },
+    {
+      "kind": "invariant-vector",
+      "path": "schemas/invariant-vector.v1.schema.json"
+    },
+    {
+      "kind": "proof-object",
+      "path": "schemas/proof-object.v1.schema.json"
+    },
+    {
+      "kind": "reconstructability-check",
+      "path": "schemas/reconstructability-check.v1.schema.json"
+    },
+    {
+      "kind": "sdk-manifest",
+      "path": "schemas/sdk-manifest.v1.schema.json"
+    },
+    {
+      "kind": "simulation-result",
+      "path": "schemas/simulation-result.v1.schema.json"
+    }
+  ],
+  "sdkVersion": "0.1.0"
+}

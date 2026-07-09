@@ -17,6 +17,7 @@ from .proof_registry import build_proof_object, read_json, repo_root, validate_r
 from .reconstructability import build_reconstructability_artifacts
 from .reports import REPORT_PROFILES, load_report_policy, report_to_markdown, score_to_report
 from .schemas import validate_json_file, validate_payload, validate_payload_against_path
+from .sdk_manifest import build_sdk_manifest_artifacts
 from .simulation import load_simulation_config, run_simulation, simulation_to_markdown
 
 
@@ -146,6 +147,14 @@ def command_validate_schemas(_: argparse.Namespace) -> int:
         / "reconstructability_check.json",
         "reconstructability-check",
     )
+    validate_json_file(
+        root
+        / "proof_objects"
+        / "P007-deterministic-evidence-infrastructure"
+        / "output"
+        / "sdk_manifest.json",
+        "sdk-manifest",
+    )
     for spec in load_application_runs(root).values():
         validate_json_file(root / spec["bundle_ref"], "evidence-bundle")
         validate_json_file(root / spec["report_ref"], "actuarial-report")
@@ -249,6 +258,27 @@ def command_validate_examples(_: argparse.Namespace) -> int:
     if reconstructability["markdown"] + "\n" != expected_markdown:
         raise SystemExit("P006 reconstructability report drifted from canonical output")
 
+    sdk_manifest = build_sdk_manifest_artifacts(root=root)
+    expected_manifest = read_json(
+        root
+        / "proof_objects"
+        / "P007-deterministic-evidence-infrastructure"
+        / "output"
+        / "sdk_manifest.json"
+    )
+    if sdk_manifest["manifest"] != expected_manifest:
+        raise SystemExit("P007 sdk manifest drifted from canonical output")
+
+    expected_markdown = (
+        root
+        / "proof_objects"
+        / "P007-deterministic-evidence-infrastructure"
+        / "output"
+        / "sample_report.md"
+    ).read_text(encoding="utf-8")
+    if sdk_manifest["markdown"] + "\n" != expected_markdown:
+        raise SystemExit("P007 sdk manifest report drifted from canonical output")
+
     print("examples validated")
     return 0
 
@@ -344,6 +374,16 @@ def command_reproduce(args: argparse.Namespace) -> int:
         artifacts = build_reconstructability_artifacts(root=root, refresh_application=True)
         output_dir = root / "proof_objects" / "P006-sdk-reconstructability" / "output"
         write_json(output_dir / "reconstructability_check.json", artifacts["check"])
+        write_text(output_dir / "sample_report.md", artifacts["markdown"] + "\n")
+        print(f"reproduced {claim}")
+        return 0
+
+    if claim == "P007":
+        artifacts = build_sdk_manifest_artifacts(root=root)
+        output_dir = (
+            root / "proof_objects" / "P007-deterministic-evidence-infrastructure" / "output"
+        )
+        write_json(output_dir / "sdk_manifest.json", artifacts["manifest"])
         write_text(output_dir / "sample_report.md", artifacts["markdown"] + "\n")
         print(f"reproduced {claim}")
         return 0
