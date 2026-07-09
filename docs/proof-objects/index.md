@@ -16,4 +16,5 @@ Implemented proof chains currently include:
 - `P003` institutional holonomy score
 - `P004` actuarial loss transformation
 - `P005` deterministic TVaR simulation
+- `P006` reconstructability check over the canonical audit-assurance pack
 - `P008` underwriting, reserving, and audit-assurance application packs

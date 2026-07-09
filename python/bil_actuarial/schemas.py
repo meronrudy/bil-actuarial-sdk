@@ -15,6 +15,7 @@ SCHEMA_FILES = {
     "proof-object": "proof-object.v1.schema.json",
     "actuarial-report": "actuarial-report.v1.schema.json",
     "simulation-result": "simulation-result.v1.schema.json",
+    "reconstructability-check": "reconstructability-check.v1.schema.json",
 }
 
 

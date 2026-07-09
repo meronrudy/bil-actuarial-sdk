@@ -14,6 +14,7 @@ from .evidence import build_bundle, build_invariant_vector
 from .holonomy import load_weights, score_bundle
 from .hygiene import validate_repo_hygiene
 from .proof_registry import build_proof_object, read_json, repo_root, validate_registry, write_json
+from .reconstructability import build_reconstructability_artifacts
 from .reports import REPORT_PROFILES, load_report_policy, report_to_markdown, score_to_report
 from .schemas import validate_json_file, validate_payload, validate_payload_against_path
 from .simulation import load_simulation_config, run_simulation, simulation_to_markdown
@@ -137,6 +138,14 @@ def command_validate_schemas(_: argparse.Namespace) -> int:
         root / "proof_objects" / "P005-tvar-ordering" / "output" / "simulation_result.json",
         "simulation-result",
     )
+    validate_json_file(
+        root
+        / "proof_objects"
+        / "P006-sdk-reconstructability"
+        / "output"
+        / "reconstructability_check.json",
+        "reconstructability-check",
+    )
     for spec in load_application_runs(root).values():
         validate_json_file(root / spec["bundle_ref"], "evidence-bundle")
         validate_json_file(root / spec["report_ref"], "actuarial-report")
@@ -222,6 +231,23 @@ def command_validate_examples(_: argparse.Namespace) -> int:
         expected_markdown = (root / spec["report_md_ref"]).read_text(encoding="utf-8")
         if artifacts["report_markdown"] + "\n" != expected_markdown:
             raise SystemExit(f"{name} markdown report drifted from canonical output")
+
+    reconstructability = build_reconstructability_artifacts(root=root)
+    expected_check = read_json(
+        root
+        / "proof_objects"
+        / "P006-sdk-reconstructability"
+        / "output"
+        / "reconstructability_check.json"
+    )
+    if reconstructability["check"] != expected_check:
+        raise SystemExit("P006 reconstructability check drifted from canonical output")
+
+    expected_markdown = (
+        root / "proof_objects" / "P006-sdk-reconstructability" / "output" / "sample_report.md"
+    ).read_text(encoding="utf-8")
+    if reconstructability["markdown"] + "\n" != expected_markdown:
+        raise SystemExit("P006 reconstructability report drifted from canonical output")
 
     print("examples validated")
     return 0
@@ -311,6 +337,14 @@ def command_reproduce(args: argparse.Namespace) -> int:
         )
         write_json(simulation_json, simulation)
         write_text(simulation_md, simulation_to_markdown(simulation) + "\n")
+        print(f"reproduced {claim}")
+        return 0
+
+    if claim == "P006":
+        artifacts = build_reconstructability_artifacts(root=root, refresh_application=True)
+        output_dir = root / "proof_objects" / "P006-sdk-reconstructability" / "output"
+        write_json(output_dir / "reconstructability_check.json", artifacts["check"])
+        write_text(output_dir / "sample_report.md", artifacts["markdown"] + "\n")
         print(f"reproduced {claim}")
         return 0
 

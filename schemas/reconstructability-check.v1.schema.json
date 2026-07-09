@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mech-lab.example/schemas/reconstructability-check.v1.schema.json",
+  "title": "Reconstructability Check v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "checkId",
+    "claimId",
+    "applicationPack",
+    "bundleId",
+    "decisionId",
+    "proofObjectId",
+    "proofHashExpected",
+    "proofHashActual",
+    "references",
+    "checks",
+    "reconstructable"
+  ],
+  "properties": {
+    "checkId": { "type": "string" },
+    "claimId": { "type": "string" },
+    "applicationPack": { "type": "string" },
+    "bundleId": { "type": "string" },
+    "decisionId": { "type": "string" },
+    "proofObjectId": { "type": "string" },
+    "proofHashExpected": { "type": "string" },
+    "proofHashActual": { "type": "string" },
+    "references": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dataRef",
+        "bundleRef",
+        "scoreRef",
+        "reportRef",
+        "proofRef",
+        "docRef",
+        "reproduce"
+      ],
+      "properties": {
+        "dataRef": { "type": "string" },
+        "bundleRef": { "type": "string" },
+        "scoreRef": { "type": "string" },
+        "reportRef": { "type": "string" },
+        "proofRef": { "type": "string" },
+        "docRef": { "type": "string" },
+        "reproduce": { "type": "string" }
+      }
+    },
+    "checks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pathsResolve",
+        "sharedBundleId",
+        "sharedDecisionId",
+        "proofHashMatches",
+        "docLinkResolves",
+        "reproducibilityCommandPresent"
+      ],
+      "properties": {
+        "pathsResolve": { "type": "boolean" },
+        "sharedBundleId": { "type": "boolean" },
+        "sharedDecisionId": { "type": "boolean" },
+        "proofHashMatches": { "type": "boolean" },
+        "docLinkResolves": { "type": "boolean" },
+        "reproducibilityCommandPresent": { "type": "boolean" }
+      }
+    },
+    "reconstructable": { "type": "boolean" }
+  }
+}
