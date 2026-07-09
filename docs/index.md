@@ -9,3 +9,4 @@ No theoretical claim without an executable artifact. No executable artifact with
 - Committee path: start with `docs/dissertation/00-overview.md`
 - Engineering path: start with `README.md` and `python/bil_actuarial/`
 - Proof path: start with `proof_objects/registry.jsonl`
+- Application path: start with `docs/examples/index.md`

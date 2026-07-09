@@ -18,4 +18,9 @@ Stable commands:
 - `figures`
 - `build-docs`
 
+Profile-aware Markdown reports are available through:
+- `report --format markdown --profile underwriting`
+- `report --format markdown --profile reserving`
+- `report --format markdown --profile audit-assurance`
+
 Rust crates currently provide module boundaries and future portability targets for the larger workspace.

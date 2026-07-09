@@ -1,0 +1,32 @@
+{
+  "decisionId": "reserve-review-0001",
+  "invariants": {
+    "provenance": 0.82,
+    "modelState": 0.8,
+    "inputState": 0.84,
+    "controls": 0.72,
+    "accountability": 0.9,
+    "temporalOrder": 0.76,
+    "legalContext": 0.82,
+    "reconstructability": 0.72
+  },
+  "metadata": {
+    "product": "reserving",
+    "synthetic": true
+  },
+  "pathHistory": [
+    {
+      "label": "reserve-committee-packet",
+      "invariants": {
+        "provenance": 0.93,
+        "modelState": 0.9,
+        "inputState": 0.92,
+        "controls": 0.88,
+        "accountability": 0.95,
+        "temporalOrder": 0.9,
+        "legalContext": 0.9,
+        "reconstructability": 0.86
+      }
+    }
+  ]
+}

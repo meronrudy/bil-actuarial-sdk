@@ -47,6 +47,7 @@ class CoreWorkflowTests(unittest.TestCase):
         )
         self.assertIn("hash", proof_object)
         self.assertEqual(proof_object["result"]["EPI"], 0.875)
+        self.assertEqual(proof_object["created"], "2026-07-09")
         self.assertEqual(
             proof_object["mathRef"], "proof_objects/P003-institutional-holonomy/formalization.tex"
         )

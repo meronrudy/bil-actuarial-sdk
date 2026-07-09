@@ -24,6 +24,7 @@ jobs:
           PYTHONPATH=python python -m bil_actuarial.cli reproduce P003
           PYTHONPATH=python python -m bil_actuarial.cli reproduce P004
           PYTHONPATH=python python -m bil_actuarial.cli reproduce P005
+          PYTHONPATH=python python -m bil_actuarial.cli reproduce P008
           PYTHONPATH=python python -m bil_actuarial.cli figures
           PYTHONPATH=python python -m bil_actuarial.cli build-docs
       - name: Package artifact bundle

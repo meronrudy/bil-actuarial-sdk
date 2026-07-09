@@ -1,0 +1,35 @@
+{
+  "EPI": 0.7975,
+  "IHS": 0.2025,
+  "bundleId": "urn:uuid:2b24480a-b10d-565a-97c6-842bde4c273b",
+  "components": {
+    "accountability": 0.9,
+    "controls": 0.72,
+    "inputState": 0.84,
+    "legalContext": 0.82,
+    "modelState": 0.8,
+    "provenance": 0.82,
+    "reconstructability": 0.72,
+    "temporalOrder": 0.76
+  },
+  "decisionId": "reserve-review-0001",
+  "method": "path_weighted_holonomy",
+  "pathSummary": {
+    "averageStepDrift": 0.1075,
+    "maxStepDrift": 0.1075,
+    "originDrift": 0.1075,
+    "originLabel": "reserve-committee-packet",
+    "steps": 2,
+    "terminalLabel": "terminal"
+  },
+  "weights": {
+    "accountability": 1.0,
+    "controls": 1.0,
+    "inputState": 1.0,
+    "legalContext": 1.0,
+    "modelState": 1.0,
+    "provenance": 1.0,
+    "reconstructability": 1.0,
+    "temporalOrder": 1.0
+  }
+}

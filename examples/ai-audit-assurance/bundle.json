@@ -1,0 +1,33 @@
+{
+  "bundleId": "urn:uuid:6f7dd9dd-7dd7-5549-a4f7-554d1c01a8f0",
+  "decisionId": "audit-assurance-review-0001",
+  "invariants": {
+    "accountability": 1.0,
+    "controls": 0.9,
+    "inputState": 0.9,
+    "legalContext": 0.85,
+    "modelState": 0.95,
+    "provenance": 0.95,
+    "reconstructability": 0.9,
+    "temporalOrder": 0.95
+  },
+  "metadata": {
+    "product": "audit-assurance",
+    "synthetic": true
+  },
+  "pathHistory": [
+    {
+      "invariants": {
+        "accountability": 1.0,
+        "controls": 0.95,
+        "inputState": 0.95,
+        "legalContext": 0.9,
+        "modelState": 1.0,
+        "provenance": 1.0,
+        "reconstructability": 0.95,
+        "temporalOrder": 1.0
+      },
+      "label": "assurance-packet"
+    }
+  ]
+}

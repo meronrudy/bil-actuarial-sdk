@@ -3,13 +3,18 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
+from .applications import (
+    build_application_run_artifacts,
+    load_application_runs,
+    reproduce_application_runs,
+)
 from .docs import build_docs, generate_figures, validate_docs
 from .errors import BilActuarialError
 from .evidence import build_bundle, build_invariant_vector
 from .holonomy import load_weights, score_bundle
 from .hygiene import validate_repo_hygiene
 from .proof_registry import build_proof_object, read_json, repo_root, validate_registry, write_json
-from .reports import load_report_policy, report_to_markdown, score_to_report
+from .reports import REPORT_PROFILES, load_report_policy, report_to_markdown, score_to_report
 from .schemas import validate_json_file, validate_payload, validate_payload_against_path
 from .simulation import load_simulation_config, run_simulation, simulation_to_markdown
 
@@ -55,7 +60,7 @@ def command_report(args: argparse.Namespace) -> int:
     if args.format == "json":
         write_json(output_path, report)
     else:
-        write_text(output_path, report_to_markdown(report) + "\n")
+        write_text(output_path, report_to_markdown(report, profile=args.profile) + "\n")
     return 0
 
 
@@ -132,6 +137,10 @@ def command_validate_schemas(_: argparse.Namespace) -> int:
         root / "proof_objects" / "P005-tvar-ordering" / "output" / "simulation_result.json",
         "simulation-result",
     )
+    for spec in load_application_runs(root).values():
+        validate_json_file(root / spec["bundle_ref"], "evidence-bundle")
+        validate_json_file(root / spec["report_ref"], "actuarial-report")
+        validate_json_file(root / spec["proof_ref"], "proof-object")
     print("schemas validated")
     return 0
 
@@ -158,6 +167,23 @@ def command_validate_examples(_: argparse.Namespace) -> int:
     if score != expected_score:
         raise SystemExit("score example drifted from canonical output")
 
+    proof = build_proof_object(
+        "P003",
+        bundle,
+        score,
+        output_ref=(
+            root / "proof_objects" / "P003-institutional-holonomy" / "output" / "run-0001.json"
+        )
+        .relative_to(root)
+        .as_posix(),
+        root=root,
+    )
+    expected_proof = read_json(
+        root / "proof_objects" / "P003-institutional-holonomy" / "output" / "run-0001.json"
+    )
+    if proof != expected_proof:
+        raise SystemExit("proof object example drifted from canonical output")
+
     report = score_to_report(score, load_report_policy(root / "configs" / "risk" / "default.yml"))
     expected_report = read_json(
         root / "proof_objects" / "P004-evidence-failure-loss" / "output" / "actuarial_report.json"
@@ -174,6 +200,28 @@ def command_validate_examples(_: argparse.Namespace) -> int:
     )
     if simulation != expected_simulation:
         raise SystemExit("simulation example drifted from canonical output")
+
+    for name, spec in load_application_runs(root).items():
+        artifacts = build_application_run_artifacts(name, root=root)
+        expected_bundle = read_json(root / spec["bundle_ref"])
+        if artifacts["bundle"] != expected_bundle:
+            raise SystemExit(f"{name} bundle drifted from canonical raw input")
+
+        expected_score = read_json(root / spec["score_ref"])
+        if artifacts["score"] != expected_score:
+            raise SystemExit(f"{name} score drifted from canonical output")
+
+        expected_report = read_json(root / spec["report_ref"])
+        if artifacts["report"] != expected_report:
+            raise SystemExit(f"{name} report drifted from canonical output")
+
+        expected_proof = read_json(root / spec["proof_ref"])
+        if artifacts["proof"] != expected_proof:
+            raise SystemExit(f"{name} proof object drifted from canonical output")
+
+        expected_markdown = (root / spec["report_md_ref"]).read_text(encoding="utf-8")
+        if artifacts["report_markdown"] + "\n" != expected_markdown:
+            raise SystemExit(f"{name} markdown report drifted from canonical output")
 
     print("examples validated")
     return 0
@@ -267,14 +315,11 @@ def command_reproduce(args: argparse.Namespace) -> int:
         return 0
 
     if claim == "P008":
-        for example_name in ("ai-underwriting", "claims-triage", "model-governance"):
-            example_bundle = read_json(root / "examples" / example_name / "bundle.json")
-            score = score_bundle(example_bundle, load_weights(weight_path))
-            report = score_to_report(score, load_report_policy(policy_path))
-            output_dir = root / "proof_objects" / "P008-applications" / "output" / example_name
-            write_json(output_dir / "score.json", score)
-            write_json(output_dir / "report.json", report)
-            write_text(output_dir / "report.md", report_to_markdown(report) + "\n")
+        reproduce_application_runs(
+            root=root,
+            weights_path=weight_path,
+            policy_path=policy_path,
+        )
         print(f"reproduced {claim}")
         return 0
 
@@ -312,6 +357,7 @@ def build_parser() -> argparse.ArgumentParser:
     report.add_argument("input")
     report.add_argument("--format", choices=["json", "markdown"], default="markdown")
     report.add_argument("--policy")
+    report.add_argument("--profile", choices=REPORT_PROFILES)
     report.add_argument("--out", required=True)
     report.set_defaults(func=command_report)
 

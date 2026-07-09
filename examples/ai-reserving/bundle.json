@@ -1,0 +1,33 @@
+{
+  "bundleId": "urn:uuid:2b24480a-b10d-565a-97c6-842bde4c273b",
+  "decisionId": "reserve-review-0001",
+  "invariants": {
+    "accountability": 0.9,
+    "controls": 0.72,
+    "inputState": 0.84,
+    "legalContext": 0.82,
+    "modelState": 0.8,
+    "provenance": 0.82,
+    "reconstructability": 0.72,
+    "temporalOrder": 0.76
+  },
+  "metadata": {
+    "product": "reserving",
+    "synthetic": true
+  },
+  "pathHistory": [
+    {
+      "invariants": {
+        "accountability": 0.95,
+        "controls": 0.88,
+        "inputState": 0.92,
+        "legalContext": 0.9,
+        "modelState": 0.9,
+        "provenance": 0.93,
+        "reconstructability": 0.86,
+        "temporalOrder": 0.9
+      },
+      "label": "reserve-committee-packet"
+    }
+  ]
+}

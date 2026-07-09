@@ -1,7 +1,7 @@
 {
   "EPI": 0.925,
   "IHS": 0.075,
-  "bundleId": "urn:uuid:8c649c03-8aa4-5821-95d4-fd4f1104a0e9",
+  "bundleId": "urn:uuid:6f7dd9dd-7dd7-5549-a4f7-554d1c01a8f0",
   "components": {
     "accountability": 1.0,
     "controls": 0.9,
@@ -12,13 +12,13 @@
     "reconstructability": 0.9,
     "temporalOrder": 0.95
   },
-  "decisionId": "governance-review-0001",
+  "decisionId": "audit-assurance-review-0001",
   "method": "path_weighted_holonomy",
   "pathSummary": {
     "averageStepDrift": 0.04375,
     "maxStepDrift": 0.04375,
     "originDrift": 0.04375,
-    "originLabel": "approval-packet",
+    "originLabel": "assurance-packet",
     "steps": 2,
     "terminalLabel": "terminal"
   },

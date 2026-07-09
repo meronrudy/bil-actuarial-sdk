@@ -1,8 +1,10 @@
 # Model Governance
 
-This application pack acts as the audit and assurance example for `P008`.
+This is a supplementary legacy example. Its reusable content has been migrated into the canonical `examples/ai-audit-assurance/` pack for `P008`.
 
 Reproduce:
 ```bash
-just reproduce P008
+PYTHONPATH=python python3 -m bil_actuarial.cli score examples/model-governance/bundle.json \
+  --weights configs/weights/default.yml \
+  --out /tmp/model-governance-score.json
 ```

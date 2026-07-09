@@ -18,7 +18,12 @@ def validate_docs(root: Path | None = None) -> list[str]:
         base / "docs" / "index.md",
         base / "docs" / "dissertation" / "03-invariant-geometry.md",
         base / "docs" / "dissertation" / "04-institutional-holonomy.md",
+        base / "docs" / "dissertation" / "08-applications.md",
         base / "docs" / "sdk" / "canonical-flow.md",
+        base / "docs" / "examples" / "index.md",
+        base / "docs" / "examples" / "underwriting.md",
+        base / "docs" / "examples" / "reserving.md",
+        base / "docs" / "examples" / "audit-assurance.md",
         base / "docs" / "proof-objects" / "index.md",
         base / "docs" / "appendices" / "repo-hygiene.md",
     ]

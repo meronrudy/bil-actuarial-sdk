@@ -4,6 +4,9 @@ from pathlib import Path
 from typing import Any
 
 from .config import load_mapping_file
+from .errors import ValidationError
+
+REPORT_PROFILES = ("underwriting", "reserving", "audit-assurance")
 
 DEFAULT_POLICY = {
     "policyVersion": "built-in",
@@ -85,11 +88,57 @@ def score_to_report(score: dict, policy: dict[str, Any]) -> dict:
     }
 
 
-def report_to_markdown(report: dict) -> str:
-    return "\n".join(
+def report_to_markdown(report: dict, profile: str | None = None) -> str:
+    templates = {
+        None: {
+            "title": "Actuarial Memo",
+            "intro": None,
+            "outro": None,
+        },
+        "underwriting": {
+            "title": "Underwriting Memo",
+            "intro": (
+                "This underwriting pack treats evidence quality as a bind-and-monitor control, "
+                "with emphasis on the underwriting class and the need for intervention."
+            ),
+            "outro": (
+                "Use the EPI and IHS pair to decide whether the case can remain in monitoring "
+                "or should escalate to tighter evidence controls before binding."
+            ),
+        },
+        "reserving": {
+            "title": "Reserve Memo",
+            "intro": (
+                "This reserving pack interprets evidentiary distortion as reserve sensitivity, "
+                "with reserve adjustment and tail posture as the primary outputs."
+            ),
+            "outro": (
+                "Reserve review should focus on whether the current evidentiary drift justifies "
+                "holding an additional margin while reconstruction quality remains below ideal."
+            ),
+        },
+        "audit-assurance": {
+            "title": "Audit Assurance Memo",
+            "intro": (
+                "This assurance pack is meant to be reviewed alongside the generated proof "
+                "object and source bundle, with emphasis on reconstructability and "
+                "provenance continuity."
+            ),
+            "outro": (
+                "Audit review should confirm that the linked proof object, bundle, and report stay "
+                "mutually reconstructable under the same reproducibility command."
+            ),
+        },
+    }
+    if profile not in templates:
+        raise ValidationError(f"Unknown report profile: {profile}")
+
+    template = templates[profile]
+    lines = [f"# {template['title']}: {report['decisionId']}", ""]
+    if template["intro"]:
+        lines.extend([template["intro"], ""])
+    lines.extend(
         [
-            f"# Actuarial Memo: {report['decisionId']}",
-            "",
             f"- Bundle: `{report['bundleId']}`",
             f"- Policy version: `{report['policyVersion']}`",
             f"- EPI: `{report['evidenceMetrics']['EPI']}`",
@@ -100,3 +149,6 @@ def report_to_markdown(report: dict) -> str:
             f"- Reserve adjustment: `{report['reserveAdjustment']}`",
         ]
     )
+    if template["outro"]:
+        lines.extend(["", template["outro"]])
+    return "\n".join(lines)

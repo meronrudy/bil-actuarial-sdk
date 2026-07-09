@@ -46,6 +46,13 @@ just reproduce P003
 just figures
 ```
 
+## Canonical Application Packs
+- `examples/ai-underwriting/`
+- `examples/ai-reserving/`
+- `examples/ai-audit-assurance/`
+
+`examples/claims-triage/` remains supplementary and is no longer part of the canonical `P008` proof chain.
+
 ## Quality Gates
 ```bash
 just quality
@@ -60,6 +67,7 @@ If `just` is not installed locally, use the equivalent `make quality`, `make val
 - `just validate` validates schemas, registry, docs, examples, and repo policy.
 - `just reproduce P003` recomputes the sample holonomy result and report.
 - `just reproduce P005` recomputes the simulation study output.
+- `just reproduce P008` recomputes the official underwriting, reserving, and audit-assurance packs.
 - `just figures` refreshes dissertation figure assets.
 
 ## Proof Object Standard

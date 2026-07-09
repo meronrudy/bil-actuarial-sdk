@@ -1,6 +1,8 @@
-# Actuarial Memo: underwriting-decision-0001
+# Underwriting Memo: underwriting-decision-0001
 
-- Bundle: `urn:uuid:6f505d9a-af18-5f99-aeca-0f8c90bcf190`
+This underwriting pack treats evidence quality as a bind-and-monitor control, with emphasis on the underwriting class and the need for intervention.
+
+- Bundle: `urn:uuid:7231d27e-c808-53fc-b403-81760d5d85b9`
 - Policy version: `2026-07-06`
 - EPI: `0.8875`
 - IHS: `0.1125`
@@ -8,3 +10,5 @@
 - Tail risk flag: `mild`
 - Underwriting class: `monitoring`
 - Reserve adjustment: `0.016875`
+
+Use the EPI and IHS pair to decide whether the case can remain in monitoring or should escalate to tighter evidence controls before binding.

@@ -2,7 +2,7 @@
   "claimId": "P003",
   "claimText": "The discrepancy between the original invariant state of an AI-enabled decision and its reconstructed state can be represented as an institutional holonomy score.\n",
   "codeRef": "python/bil_actuarial/holonomy.py",
-  "created": "2026-07-06",
+  "created": "2026-07-09",
   "dataRef": "examples/ai-credit-decision/raw.json",
   "docRef": "docs/dissertation/04-institutional-holonomy.md",
   "hash": "e6d473ac06d1cf4c4d38e2b1eac94982c5cc9a9b58a267bbc6beb2ff0ed35edd",

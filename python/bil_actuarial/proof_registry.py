@@ -44,15 +44,30 @@ def build_proof_object(
     result: dict,
     *,
     output_ref: str,
+    created_override: str | None = None,
+    reference_overrides: dict[str, str] | None = None,
     root: Path | None = None,
 ) -> dict:
     manifest = load_proof_manifest(claim, root)
+    resolved_output_ref = output_ref
+    created = created_override or manifest.get("created") or date.today().isoformat()
+    refs = {
+        "mathRef": manifest.get("math_ref", ""),
+        "codeRef": manifest.get("code_ref", manifest.get("sdk_modules", [""])[0]),
+        "testRef": manifest.get("test_ref", manifest.get("tests", [""])[0]),
+        "dataRef": manifest.get("data_ref", ""),
+        "outputRef": output_ref,
+        "docRef": manifest.get("doc_ref", ""),
+    }
+    if reference_overrides:
+        refs.update(reference_overrides)
+        resolved_output_ref = refs["outputRef"]
     material = json.dumps(
         {
             "claim": claim,
             "bundle": input_bundle,
             "result": result,
-            "outputRef": output_ref,
+            "outputRef": resolved_output_ref,
         },
         sort_keys=True,
     ).encode("utf-8")
@@ -64,15 +79,15 @@ def build_proof_object(
         "inputBundle": input_bundle["bundleId"],
         "method": result["method"],
         "result": {"EPI": result["EPI"], "IHS": result["IHS"]},
-        "mathRef": manifest.get("math_ref", ""),
-        "codeRef": manifest.get("code_ref", manifest.get("sdk_modules", [""])[0]),
-        "testRef": manifest.get("test_ref", manifest.get("tests", [""])[0]),
-        "dataRef": manifest.get("data_ref", ""),
-        "outputRef": output_ref,
-        "docRef": manifest.get("doc_ref", ""),
+        "mathRef": refs["mathRef"],
+        "codeRef": refs["codeRef"],
+        "testRef": refs["testRef"],
+        "dataRef": refs["dataRef"],
+        "outputRef": refs["outputRef"],
+        "docRef": refs["docRef"],
         "reproducibilityCommand": manifest["reproducibility"]["command"],
         "hash": digest,
-        "created": date.today().isoformat(),
+        "created": created,
     }
 
 
@@ -113,12 +128,77 @@ def validate_registry(root: Path | None = None) -> list[str]:
                 errors.append(f"{proof_dir.name}: manifest missing {key}")
 
         if entry.get("status") in IMPLEMENTED_STATUSES:
-            for key in ("math_ref", "code_ref", "test_ref", "data_ref", "doc_ref", "output_ref"):
-                if key not in manifest:
-                    errors.append(f"{proof_dir.name}: implemented claim missing {key}")
+            application_runs = manifest.get("application_runs")
+            if application_runs:
+                for key in ("math_ref", "code_ref", "test_ref"):
+                    if key not in manifest:
+                        errors.append(f"{proof_dir.name}: implemented claim missing {key}")
+                        continue
+                    if not (base / manifest[key]).exists():
+                        errors.append(
+                            f"{proof_dir.name}: referenced path does not exist: {manifest[key]}"
+                        )
+
+                for key in ("data_ref", "doc_ref", "output_ref"):
+                    if key in manifest and not (base / manifest[key]).exists():
+                        errors.append(
+                            f"{proof_dir.name}: referenced path does not exist: {manifest[key]}"
+                        )
+
+                if not isinstance(application_runs, dict) or not application_runs:
+                    errors.append(f"{proof_dir.name}: application_runs must be a non-empty mapping")
                     continue
-                if not (base / manifest[key]).exists():
-                    errors.append(
-                        f"{proof_dir.name}: referenced path does not exist: {manifest[key]}"
-                    )
+
+                for run_name, run in application_runs.items():
+                    if not isinstance(run, dict):
+                        errors.append(f"{proof_dir.name}: run {run_name} must be a mapping")
+                        continue
+
+                    for key in (
+                        "title",
+                        "profile",
+                        "created",
+                        "data_ref",
+                        "bundle_ref",
+                        "score_ref",
+                        "report_ref",
+                        "report_md_ref",
+                        "proof_ref",
+                        "doc_ref",
+                    ):
+                        if key not in run:
+                            errors.append(f"{proof_dir.name}: run {run_name} missing {key}")
+
+                    for key in (
+                        "data_ref",
+                        "bundle_ref",
+                        "score_ref",
+                        "report_ref",
+                        "report_md_ref",
+                        "proof_ref",
+                        "doc_ref",
+                    ):
+                        if key not in run:
+                            continue
+                        if not (base / run[key]).exists():
+                            errors.append(
+                                f"{proof_dir.name}: run {run_name} referenced path does not "
+                                f"exist: {run[key]}"
+                            )
+            else:
+                for key in (
+                    "math_ref",
+                    "code_ref",
+                    "test_ref",
+                    "data_ref",
+                    "doc_ref",
+                    "output_ref",
+                ):
+                    if key not in manifest:
+                        errors.append(f"{proof_dir.name}: implemented claim missing {key}")
+                        continue
+                    if not (base / manifest[key]).exists():
+                        errors.append(
+                            f"{proof_dir.name}: referenced path does not exist: {manifest[key]}"
+                        )
     return errors

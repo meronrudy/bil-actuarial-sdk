@@ -2,17 +2,54 @@ id: P008
 title: Applications
 claim: >
   The framework supports underwriting, reserving, audit, and AI assurance workflows.
-status: draft
+status: experimental
 dissertation_chapter: 8
 sdk_modules:
   - examples
   - reports
-code_ref: python/bil_actuarial/reports.py
-test_ref: tests/test_cli.py
+math_ref: docs/dissertation/08-applications.md
+code_ref: python/bil_actuarial/applications.py
+test_ref: tests/test_applications.py
 data_ref: examples/ai-underwriting/raw.json
-doc_ref: docs/dissertation/08-conclusion.md
-output_ref: proof_objects/P008-applications/output/ai-underwriting/report.json
+doc_ref: docs/dissertation/08-applications.md
+output_ref: proof_objects/P008-applications/output/ai-underwriting/run-0001.json
+created: "2026-07-09"
 tests:
+  - tests/test_applications.py
   - tests/test_cli.py
+application_runs:
+  ai-underwriting:
+    title: Underwriting
+    profile: underwriting
+    created: "2026-07-09"
+    data_ref: examples/ai-underwriting/raw.json
+    bundle_ref: examples/ai-underwriting/bundle.json
+    score_ref: proof_objects/P008-applications/output/ai-underwriting/score.json
+    report_ref: proof_objects/P008-applications/output/ai-underwriting/report.json
+    report_md_ref: proof_objects/P008-applications/output/ai-underwriting/report.md
+    proof_ref: proof_objects/P008-applications/output/ai-underwriting/run-0001.json
+    doc_ref: docs/examples/underwriting.md
+  ai-reserving:
+    title: Reserving
+    profile: reserving
+    created: "2026-07-09"
+    data_ref: examples/ai-reserving/raw.json
+    bundle_ref: examples/ai-reserving/bundle.json
+    score_ref: proof_objects/P008-applications/output/ai-reserving/score.json
+    report_ref: proof_objects/P008-applications/output/ai-reserving/report.json
+    report_md_ref: proof_objects/P008-applications/output/ai-reserving/report.md
+    proof_ref: proof_objects/P008-applications/output/ai-reserving/run-0001.json
+    doc_ref: docs/examples/reserving.md
+  ai-audit-assurance:
+    title: Audit and Assurance
+    profile: audit-assurance
+    created: "2026-07-09"
+    data_ref: examples/ai-audit-assurance/raw.json
+    bundle_ref: examples/ai-audit-assurance/bundle.json
+    score_ref: proof_objects/P008-applications/output/ai-audit-assurance/score.json
+    report_ref: proof_objects/P008-applications/output/ai-audit-assurance/report.json
+    report_md_ref: proof_objects/P008-applications/output/ai-audit-assurance/report.md
+    proof_ref: proof_objects/P008-applications/output/ai-audit-assurance/run-0001.json
+    doc_ref: docs/examples/audit-assurance.md
 reproducibility:
   command: "just reproduce P008"

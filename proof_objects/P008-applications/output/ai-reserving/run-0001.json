@@ -1,0 +1,20 @@
+{
+  "claimId": "P008",
+  "claimText": "The framework supports underwriting, reserving, audit, and AI assurance workflows.\n",
+  "codeRef": "python/bil_actuarial/applications.py",
+  "created": "2026-07-09",
+  "dataRef": "examples/ai-reserving/raw.json",
+  "docRef": "docs/examples/reserving.md",
+  "hash": "b0a911b304b0f7b5d79ddd2f2623f1a582d72f3e8c53c06a41a20ac438adfa23",
+  "inputBundle": "urn:uuid:2b24480a-b10d-565a-97c6-842bde4c273b",
+  "mathRef": "docs/dissertation/08-applications.md",
+  "method": "path_weighted_holonomy",
+  "outputRef": "proof_objects/P008-applications/output/ai-reserving/run-0001.json",
+  "proofObjectId": "P008-run-b0a911b3",
+  "reproducibilityCommand": "just reproduce P008",
+  "result": {
+    "EPI": 0.7975,
+    "IHS": 0.2025
+  },
+  "testRef": "tests/test_applications.py"
+}

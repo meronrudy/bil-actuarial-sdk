@@ -22,5 +22,6 @@ outputs:
   - schemas/proof-object.v1.schema.json
 tests:
   - proof_objects/P003-institutional-holonomy/tests/test_holonomy_score.py
+created: "2026-07-09"
 reproducibility:
   command: "just reproduce P003"

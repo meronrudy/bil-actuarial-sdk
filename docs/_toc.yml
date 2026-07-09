@@ -10,9 +10,14 @@ chapters:
       - file: dissertation/05-actuarial-loss-model
       - file: dissertation/06-simulation-study
       - file: dissertation/07-sdk-architecture
-      - file: dissertation/08-conclusion
+      - file: dissertation/08-applications
   - file: api/index
   - file: sdk/canonical-flow
+  - file: examples/index
+    sections:
+      - file: examples/underwriting
+      - file: examples/reserving
+      - file: examples/audit-assurance
   - file: proof-objects/index
   - file: simulations/index
   - file: appendices/index

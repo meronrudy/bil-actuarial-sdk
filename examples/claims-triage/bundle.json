@@ -1,29 +1,33 @@
 {
-  "bundleId": "urn:uuid:4528ca4a-92cb-54dc-a8e8-0d7a51a15d15",
+  "bundleId": "urn:uuid:37b125b8-f06c-58a6-8d87-97740e954da8",
   "decisionId": "claims-triage-0001",
   "invariants": {
-    "provenance": 0.8,
-    "modelState": 0.85,
-    "inputState": 0.9,
-    "controls": 0.7,
     "accountability": 0.9,
-    "temporalOrder": 0.8,
+    "controls": 0.7,
+    "inputState": 0.9,
     "legalContext": 0.7,
-    "reconstructability": 0.75
+    "modelState": 0.85,
+    "provenance": 0.8,
+    "reconstructability": 0.75,
+    "temporalOrder": 0.8
+  },
+  "metadata": {
+    "product": "claims-triage",
+    "synthetic": true
   },
   "pathHistory": [
     {
-      "label": "initial-ingest",
       "invariants": {
-        "provenance": 0.95,
-        "modelState": 0.9,
-        "inputState": 0.95,
-        "controls": 0.85,
         "accountability": 0.95,
-        "temporalOrder": 0.9,
+        "controls": 0.85,
+        "inputState": 0.95,
         "legalContext": 0.85,
-        "reconstructability": 0.85
-      }
+        "modelState": 0.9,
+        "provenance": 0.95,
+        "reconstructability": 0.85,
+        "temporalOrder": 0.9
+      },
+      "label": "initial-ingest"
     }
   ]
 }
